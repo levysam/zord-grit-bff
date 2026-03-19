@@ -1,0 +1,10 @@
+.env
+.idea
+storage
+tmp/*
+.DS-Store
+.DS_Store
+.vscode/
+temp/
+coverage.out
+server

@@ -1,0 +1,25 @@
+services:
+  zord-grit-bff-http:
+    build:
+      context: .
+      dockerfile: docker/dev/Dockerfile
+    container_name: zord-grit-bff-http
+    env_file:
+      - .env
+    ports:
+      - "9000:9000"
+    volumes:
+      - ./:/app:Z
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '1'
+          memory: 512M
+
+networks:
+  default:
+    name: go-skeleton-network
+    external: true

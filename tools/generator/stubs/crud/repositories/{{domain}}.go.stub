@@ -1,0 +1,16 @@
+package {{domainCamelCase}}Repository
+
+import (
+	{{domainCamelCase}}  "go-skeleton/internal/application/domain/{{domain}}"
+	"go-skeleton/internal/repositories/base_repository"
+)
+
+type {{domainPascalCase}}Repository struct {
+	*base_repository.BaseRepo[{{domainCamelCase}}.{{domainPascalCase}}]
+}
+
+func New{{domainPascalCase}}Repository(grit base_repository.GritClient, log base_repository.Logger) *{{domainPascalCase}}Repository {
+	return &{{domainPascalCase}}Repository{
+		BaseRepo: base_repository.NewBaseRepository[{{domainCamelCase}}.{{domainPascalCase}}](grit, log),
+	}
+}

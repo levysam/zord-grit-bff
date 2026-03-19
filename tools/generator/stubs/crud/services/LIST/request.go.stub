@@ -1,0 +1,33 @@
+package {{domain}}
+
+import (
+	"context"
+	"go-skeleton/internal/application/providers/filters"
+	"go-skeleton/internal/application/domain/{{domainCamelCase}}"
+)
+
+type Request struct {
+	Ctx     context.Context
+	Data    *Data
+	Domain  *{{domainCamelCase}}.{{domainPascalCase}}
+	Filters *filters.Filters
+}
+
+type Data struct {
+	Cursor string
+	ID     string
+}
+
+func NewRequest(ctx context.Context, data *Data, filters *filters.Filters) Request {
+	domain := &{{domainCamelCase}}.{{domainPascalCase}}{}
+	return Request{
+		Ctx:     ctx,
+		Data:    data,
+		Filters: filters,
+		Domain:  domain,
+	}
+}
+
+func (r *Request) Validate() error {
+	return nil
+}

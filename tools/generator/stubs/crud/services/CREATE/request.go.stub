@@ -1,0 +1,33 @@
+package {{domain}}
+
+import (
+	"context"
+	{{validatorImport}}
+	{{optionalImports}}
+	"go-skeleton/internal/application/domain/{{domainCamelCase}}"
+)
+
+type Data struct {{{dataType}}}
+
+type Request struct {
+	Ctx    context.Context
+	Data   *Data
+	Domain *{{domainCamelCase}}.{{domainPascalCase}}
+	Err    error
+	{{validator}}
+}
+
+func NewRequest(ctx context.Context, data *Data{{,validator}}) Request {
+	domain := &{{domainCamelCase}}.{{domainPascalCase}}{}
+	return Request{
+		Ctx:    ctx,
+		Data:   data,
+		Domain: domain,
+		{{validatorInject}}
+	}
+}
+
+func (r *Request) Validate() error {
+	{{validatorRule}}
+	return nil
+}
